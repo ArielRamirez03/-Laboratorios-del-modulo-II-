@@ -1,0 +1,17 @@
+lsblk
+sudo fdisk /dev/sda
+lsblk
+sudo mkfs.ext4 /dev/sda1
+ls ~
+mkdir -p ~/Desktop/disco20GB
+sudo mount /dev/sda1 ~/Desktop/disco20GB
+df -h
+cd ~/Desktop/disco20GB
+sudo touch AdrianAlcantara.txt
+ls -l
+cd ~
+sudo umount ~/Desktop/disco20GB
+sudo mount /dev/sda1 /mnt
+cd /mnt
+ls
+ls -l AdrianAlcantara.txt

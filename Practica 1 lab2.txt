@@ -1,0 +1,21 @@
+
+
+sudo dnf check-update
+
+sudo dnf upgrade -y
+
+sudo dnf repolist
+sudo dnf search bashtop
+
+sudo dnf install git -y
+git clone https://github.com/aristocratos/bashtop.git
+
+cd bashtop
+sudo dnf install make -y	
+
+sudo make install	
+bashtop
+q	
+sudo make uninstall
+rm -rf ~/.config/bashtop
+sudo dnf autoremove -y
