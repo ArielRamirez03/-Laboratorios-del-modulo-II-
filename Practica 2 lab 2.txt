@@ -1,14 +1,25 @@
-sudo dnf check-update
-sudo dnf upgrade -y
-sudo dnf repolist
-sudo dnf search bashtop
-sudo dnf install git -y
-git clone https://github.com/aristocratos/bashtop.git
-cd bashtop
-sudo dnf install make -y
-sudo make install
-bashtop
-q
-sudo make uninstall
-rm -rf ~/.config/bashtop
-sudo dnf autoremove -y
+ 
+==================================================
+PUNTO 1: Actualizar el sistema todos los dias a las 11 p.m.
+Maquina: Red Hat
+==================================================
+ 
+sudo systemctl enable --now crond
+sudo crontab -e
+ 
+Linea a agregar (guardar y salir):
+0 23 * * * /usr/bin/dnf -y update >> /var/log/update-cron.log 2>&1
+ 
+ 
+==================================================
+PUNTO 2: Reiniciar la maquina todos los domingos a las 3 a.m.
+Maquina: Red Hat
+==================================================
+ 
+sudo crontab -e
+ 
+Linea a agregar debajo de la anterior (guardar y salir):
+0 3 * * 0 /usr/sbin/shutdown -r now
+ 
+Verificar que ambas tareas quedaron:
+sudo crontab -l
