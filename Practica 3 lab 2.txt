@@ -1,17 +1,33 @@
-lsblk
-sudo fdisk /dev/sda
-lsblk
-sudo mkfs.ext4 /dev/sda1
-ls ~
-mkdir -p ~/Desktop/disco20GB
-sudo mount /dev/sda1 ~/Desktop/disco20GB
-df -h
-cd ~/Desktop/disco20GB
+
+=== PASO 2: En Red Hat - verificar el disco ===
+sudo lsblk
+
+ 
+=== PASO 3: En Red Hat - reiniciar ===
+sudo reboot
+ 
+=== PASO 4: En Red Hat - particionar el disco ===
+sudo fdisk /dev/nvme0n2
+n > p > Enter > Enter > Enter > w
+ 
+=== PASO 5: En Red Hat - formatear como ext4 ===
+sudo mkfs.ext4 /dev/nvme0n2p1
+ 
+=== PASO 6: En Red Hat - crear carpeta en el escritorio y montar ===
+sudo mkdir -p $HOME/Desktop/disco
+sudo mount /dev/nvme0n2p1 $HOME/Desktop/disco
+df -h | grep disco
+ 
+=== PASO 7: En Red Hat - crear el archivo dentro de la carpeta ===
+cd $HOME/Desktop/disco
 sudo touch AdrianAlcantara.txt
 ls -l
+ 
+=== PASO 8: En Red Hat - desmontar y montar en /mnt ===
 cd ~
-sudo umount ~/Desktop/disco20GB
-sudo mount /dev/sda1 /mnt
+sudo umount /dev/nvme0n2p1
+sudo mount /dev/nvme0n2p1 /mnt
+ 
+=== PASO 9: En Red Hat - comprobar que el archivo sigue ahi ===
 cd /mnt
-ls
-ls -l AdrianAlcantara.txt
+ls -l
